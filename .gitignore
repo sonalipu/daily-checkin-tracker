@@ -1,0 +1,7 @@
+
+# Build artifacts
+**/bin/
+**/obj/
+frontend/dist/
+frontend/.angular/
+
