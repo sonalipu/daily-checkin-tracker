@@ -1,0 +1,55 @@
+﻿<main class="page">
+  <section class="panel">
+    <h1>Daily Check-In Tracker</h1>
+    <p class="subtitle">Record your check-in, check-out, and daily work duration.</p>
+
+    <div class="form-row">
+      <label for="userName">User Name</label>
+      <input
+        id="userName"
+        name="userName"
+        type="text"
+        [(ngModel)]="userName"
+        placeholder="Enter your name"
+      />
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="onCheckIn()" [disabled]="isLoading">Check In</button>
+      <button type="button" class="secondary" (click)="onCheckOut()" [disabled]="isLoading">Check Out</button>
+    </div>
+
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  </section>
+
+  <section class="panel">
+    <h2>Attendance Records</h2>
+
+    <p *ngIf="records.length === 0" class="empty">No records yet.</p>
+
+    <ul *ngIf="records.length > 0" class="records">
+      <li *ngFor="let record of records; trackBy: trackRecord" class="record">
+        <div class="row">
+          <span class="label">User</span>
+          <strong>{{ record.userName }}</strong>
+        </div>
+        <div class="row">
+          <span class="label">Date</span>
+          <span>{{ record.workDate }}</span>
+        </div>
+        <div class="row">
+          <span class="label">Check In</span>
+          <span>{{ record.checkInTime | date: 'short' }}</span>
+        </div>
+        <div class="row">
+          <span class="label">Check Out</span>
+          <span>{{ record.checkOutTime ? (record.checkOutTime | date: 'short') : 'Active session' }}</span>
+        </div>
+        <div class="row">
+          <span class="label">Duration</span>
+          <span>{{ record.durationMinutes !== null ? (record.durationMinutes + ' minutes') : 'Pending' }}</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+</main>
